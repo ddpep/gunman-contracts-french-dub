@@ -3,14 +3,6 @@ import json
 import os
 import struct
 
-TEXT_PROBES = [
-    "story_outpost_intro_4",
-    "handler_range_runsuccess_newbest_3",
-    "story_range_upperfloorsyringe_handler_04 - v2",
-    "handler_range_afterruns_runs_3",
-    "story_warehouse_vadim_end_1",
-]
-
 AUDIO_ASSETS = [f"sharedassets{n}.assets" for n in (1, 2, 3, 4, 5)]
 
 
@@ -33,12 +25,20 @@ def check_text(data_dir, fr_strings, log=print):
     if table is None:
         return False, "table 'languages' introuvable"
     rows = {ln.split("|")[0]: ln.split("|") for ln in table.m_Script.split("\r\n") if "|" in ln}
-    bad = [k for k in TEXT_PROBES if len(rows.get(k, [])) <= 3 or rows[k][3] != want.get(k, "") or not want.get(k)]
-    for k in TEXT_PROBES:
-        log(f"  texte {k[:44]:44s} {'OK' if k not in bad else 'MANQUANT'}")
-    if bad:
-        return False, f"{len(bad)} ligne(s) de contrôle non traduites"
-    return True, f"{len(TEXT_PROBES)} lignes de contrôle FR en place"
+    diff = [k for k, v in want.items()
+            if k in rows and len(rows[k]) > 3 and rows[k][3] != v]
+    absent = [k for k, v in want.items()
+              if (k not in rows or len(rows.get(k, [])) <= 3) and v.strip()]
+    for k in diff[:8]:
+        log(f"  texte perime : {k[:56]}")
+    if diff or absent:
+        detail = []
+        if diff:
+            detail.append(f"{len(diff)} ligne(s) perimee(s)")
+        if absent:
+            detail.append(f"{len(absent)} ligne(s) absente(s)")
+        return False, " / ".join(detail)
+    return True, f"{len(want)} lignes FR conformes"
 
 
 def check_audio(data_dir, vo_repo, manifest_entries, log=print):

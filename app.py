@@ -45,6 +45,7 @@ def log_to(widget, q, root):
                     dot, dot_id, detail = root.sections[key]
                     dot.itemconfig(dot_id, fill=color)
                     detail.config(text=text)
+                    root.fit_window()
                 elif kind == "path":
                     root.path_var.set(item[1])
                 continue
@@ -176,6 +177,7 @@ class App:
     def __init__(self, root):
         self.root = root
         root.title("Gunman Contracts — installateur FR")
+        root.minsize(700, 260)
         self.game, self.data = None, None
         self.q = queue.Queue()
         top = tk.Frame(root)
@@ -188,16 +190,19 @@ class App:
         for key, title in (("text", "Textes et menu français"), ("audio", "Doublage audio")):
             fr = tk.LabelFrame(root, text=title, font=("Segoe UI", 10, "bold"))
             fr.pack(fill=tk.X, padx=10, pady=5)
+            fr.columnconfigure(1, weight=1)
             dot = tk.Canvas(fr, width=22, height=22, highlightthickness=0)
-            dot.pack(side=tk.LEFT, padx=8)
+            dot.grid(row=0, column=0, padx=(8, 4), pady=6)
             dot_id = dot.create_oval(4, 4, 18, 18, fill="gray", outline="")
-            detail = tk.Label(fr, text="en attente…", anchor="w", font=("Segoe UI", 10))
-            detail.pack(side=tk.LEFT, fill=tk.X, expand=True)
+            detail = tk.Label(fr, text="en attente…", anchor="w", justify="left",
+                              font=("Segoe UI", 10), wraplength=420)
+            detail.grid(row=0, column=1, sticky="ew", padx=4)
             btns = tk.Frame(fr)
-            btns.pack(side=tk.RIGHT, padx=6)
+            btns.grid(row=0, column=2, sticky="e", padx=6)
             tk.Button(btns, text="Vérifier", command=lambda k=key: self.run("check", k)).pack(side=tk.LEFT)
             tk.Button(btns, text="Installer", command=lambda k=key: self.run("install", k)).pack(side=tk.LEFT, padx=4)
             tk.Button(btns, text="Restaurer", command=lambda k=key: self.run("restore", k)).pack(side=tk.LEFT)
+            fr.bind("<Configure>", lambda e, d=detail, b=btns: self._fit_detail(e, d, b))
             self.sections[key] = (dot, dot_id, detail)
         logbar = tk.Frame(root)
         logbar.pack(fill=tk.X, padx=10)
@@ -216,6 +221,16 @@ class App:
         self.log("Démarrage — recherche du jeu (Steam)…")
         threading.Thread(target=self._boot, daemon=True).start()
         self.after_boot_check()
+
+    def _fit_detail(self, event, detail, btns):
+        reserve = btns.winfo_reqwidth() + 90
+        detail.config(wraplength=max(180, event.width - reserve))
+
+    def fit_window(self):
+        self.root.update_idletasks()
+        need = self.root.winfo_reqheight()
+        if need > self.root.winfo_height():
+            self.root.geometry(f"{self.root.winfo_width()}x{need}")
 
     def toggle_log(self):
         if self.log_visible.get():
