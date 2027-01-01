@@ -12,24 +12,30 @@ BACKUP_NAME = "GC-FR-patch-backup.json"
 
 
 GA_REL = "GameAssembly.dll"
-GA_SIG_OLD = bytes.fromhex("84C07547FFC789BB900A0000")
-GA_SIG_NEW = bytes.fromhex("84C0EB47FFC789BB900A0000")
+# Anchored on the game build 27776121 (Contract 4, 2026-12-30):
+# ANBGameLogic.changeLanguage(), jne -> jmp so the chosen language index is applied as-is.
+GA_SIG_OLD = bytes.fromhex("84C07547FFC789BBA00A0000")
+GA_SIG_NEW = bytes.fromhex("84C0EB47FFC789BBA00A0000")
 GA_PATCH_REL = 2
 GA_OLD = 0x75
 GA_NEW = 0xEB
 
 S1_REL = "GunmanContracts_Data/sharedassets1.assets"
 
+# The two language sliders ("Element - Switch" under ANB_SettingsElement - Language, FPS and VR
+# players). The 48-byte window starts 32 bytes before the m_MaxValue float (1.0); the path ids
+# inside it are stable across UnityPy reserialisation. Builds other than 27776121 have other ids:
+# the check reports UNKNOWN there and nothing is written.
 SLIDER_WINDOWS = [
     {
         "name": "language switch (copy 1)",
-        "old": bytes.fromhex("00000000C50902000000000000000000000000000000000000000000000000000000803F010000000000803F01000000"),
-        "new": bytes.fromhex("00000000C509020000000000000000000000000000000000000000000000000000000040010000000000803F01000000"),
+        "old": bytes.fromhex("00000000440A02000000000000000000000000000000000000000000000000000000803F010000000000803F01000000"),
+        "new": bytes.fromhex("00000000440A020000000000000000000000000000000000000000000000000000000040010000000000803F01000000"),
     },
     {
         "name": "language switch (copy 2)",
-        "old": bytes.fromhex("0000000001D701000000000000000000000000000000000000000000000000000000803F010000000000000001000000"),
-        "new": bytes.fromhex("0000000001D7010000000000000000000000000000000000000000000000000000000040010000000000000001000000"),
+        "old": bytes.fromhex("0000000080D701000000000000000000000000000000000000000000000000000000803F010000000000000001000000"),
+        "new": bytes.fromhex("0000000080D7010000000000000000000000000000000000000000000000000000000040010000000000000001000000"),
     },
 ]
 
