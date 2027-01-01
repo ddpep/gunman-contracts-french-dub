@@ -15,13 +15,20 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
 
       - name: Resolve the tag
         run: |
@@ -32,20 +39,50 @@ jobs:
             *) echo "tag invalide : '$tag' (attendu vX.Y.Z)" >&2; exit 1 ;;
           esac
           echo "TAG=$tag" >> "$GITHUB_ENV"
+          echo "VERSION=${tag#v}" >> "$GITHUB_ENV"
 
-      - name: Build and verify the archive
+      - name: Python tests
+        run: |
+          pip install -r requirements.txt
+          python -m unittest discover -s tests -v
+
+      - name: .NET tests and installer
+        run: |
+          dotnet test installer/GcFr.Tests
+          dotnet build installer/GcFr.App -c Release -o out/app
+          mkdir -p dist
+          cp out/app/GunmanContracts-FR.exe dist/GunmanContracts-FR-Installer.exe
+
+      - name: Legacy Python archive
         run: python build_release.py
+
+      - name: Package
+        run: python tools/zip_package.py "$VERSION" --out "dist/GunmanContracts-FR-pkg-$VERSION.zip"
 
       - name: Publish
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/GunmanContracts-FR.zip
+          files: |
+            dist/GunmanContracts-FR-Installer.exe
+            dist/GunmanContracts-FR-pkg-${{ env.VERSION }}.zip
+            dist/GunmanContracts-FR.zip
           tag_name: ${{ env.TAG }}
           name: ${{ env.TAG }}
+          prerelease: ${{ contains(github.ref_name, '-') }}
           body: |
             Doublage français pour Gunman Contracts — Stand Alone.
-            Décompresse l'archive, puis lance `INSTALLER.bat`.
+
+            **Installeur recommandé (.NET)** : télécharge `GunmanContracts-FR-Installer.exe` et
+            `GunmanContracts-FR-pkg-<version>.zip`, dézippe le package à côté de l'installeur,
+            puis lance `GunmanContracts-FR-Installer.exe`.
+            **Ancien installeur Python** : télécharge `GunmanContracts-FR.zip`, dézippe-le, puis
+            lance `INSTALLER.bat`.
 
             French dub for Gunman Contracts — Stand Alone.
-            Unzip, then run `INSTALLER.bat`.
+
+            **Recommended installer (.NET)**: download `GunmanContracts-FR-Installer.exe` and
+            `GunmanContracts-FR-pkg-<version>.zip`, unzip the package next to the installer,
+            then run `GunmanContracts-FR-Installer.exe`.
+            **Legacy Python installer**: download `GunmanContracts-FR.zip`, unzip it, then run
+            `INSTALLER.bat`.
           fail_on_unmatched_files: true

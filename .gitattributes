@@ -8,3 +8,5 @@
 requirements.txt text eol=lf
 *.fsb5 binary
 *.png binary
+*.bin binary
+packages/** -text

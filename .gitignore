@@ -5,7 +5,14 @@ __pycache__/
 venv/
 dist/
 
+# .NET
+bin/
+obj/
+
 # Outils / OS
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Travail local
+_work/

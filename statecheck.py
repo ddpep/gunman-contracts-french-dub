@@ -3,7 +3,7 @@ import json
 import os
 import struct
 
-AUDIO_ASSETS = [f"sharedassets{n}.assets" for n in (1, 2, 3, 4, 5)]
+AUDIO_ASSETS = [f"sharedassets{n}.assets" for n in (1, 2, 3, 4, 5, 6)]
 
 
 def md5(b):

@@ -5,7 +5,7 @@ import zipfile
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 NAME = "GunmanContracts-FR"
-FILES = ["app.py", "gamefind.py", "injector.py", "statecheck.py", "texts.py",
+FILES = ["app.py", "backups.py", "gamefind.py", "injector.py", "statecheck.py", "texts.py",
          "INSTALLER.bat", "README.md", "README.fr.md", "INSTALLATION.md",
          "requirements.txt"]
 DIRS = ["data", "gc"]

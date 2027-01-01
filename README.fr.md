@@ -6,16 +6,27 @@ Interface, sous-titres et voix en français pour **Gunman Contracts — Stand Al
 
 ## Installer
 
-1. Double-clique sur `INSTALLER.bat`.
-2. Accepte la demande d'élévation de Windows.
-3. Lance le jeu, puis choisis **Français** dans les options.
+Deux installeurs sont publiés à chaque release :
+
+**Recommandé — installeur .NET**
+1. Télécharger `GunmanContracts-FR-Installer.exe` et `GunmanContracts-FR-pkg-<version>.zip`.
+2. Dézipper le package à côté de l'installeur (un dossier `packages` apparaît).
+3. Lancer `GunmanContracts-FR-Installer.exe`, puis cliquer sur **Installer / mettre à jour**.
+4. Lancer le jeu, puis choisir **Français** dans les options.
+
+Déjà patché par l'ancien installeur Python ? Vérifier d'abord l'intégrité des fichiers du jeu dans Steam, puis utiliser cet installeur.
+
+**Ancien — archive Python (Nexus)**
+1. Dézipper `GunmanContracts-FR.zip`.
+2. Double-cliquer sur `INSTALLER.bat`.
+3. Lancer le jeu, puis choisir **Français** dans les options.
 
 Aucun mod manager, aucun MelonLoader. Le script prépare son propre environnement Python ; s'il est
 absent, il propose de l'installer. Installation manuelle : [INSTALLATION.md](INSTALLATION.md).
 
 ## Désinstaller
 
-Vérifie l'intégrité des fichiers du jeu dans Steam (Propriétés → Fichiers installés → Vérifier
+Vérifier l'intégrité des fichiers du jeu dans Steam (Propriétés → Fichiers installés → Vérifier
 l'intégrité). Cela restaure tout ce que l'installeur a modifié.
 
 L'installeur conserve aussi une copie des originaux dans `GunmanContracts_Data/GC-FR-backups` et des
@@ -28,7 +39,7 @@ table de chaînes est remplie, et deux signatures d'octets sont patchées pour q
 langue propose une troisième position. Les voix sont injectées sous forme de payloads FSB5 ajoutés
 aux ressources audio. Rien n'est remplacé avant que les originaux aient été copiés.
 
-Une mise à jour du jeu écrase les fichiers patchés. Relance l'installeur ensuite ; il refuse d'écrire
+Une mise à jour du jeu écrase les fichiers patchés. Relancer l'installeur ensuite ; il refuse d'écrire
 s'il ne reconnaît pas la version.
 
 ## Bon à savoir

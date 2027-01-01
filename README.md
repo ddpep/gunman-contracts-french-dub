@@ -6,8 +6,19 @@ French interface, subtitles and voices for **Gunman Contracts — Stand Alone**.
 
 ## Install
 
-1. Double-click `INSTALLER.bat`.
-2. Accept the Windows elevation prompt.
+Two installers are published in each release:
+
+**Recommended — .NET installer**
+1. Download `GunmanContracts-FR-Installer.exe` and `GunmanContracts-FR-pkg-<version>.zip`.
+2. Unzip the package next to the installer (a `packages` folder appears).
+3. Run `GunmanContracts-FR-Installer.exe`, click **Installer / mettre à jour**.
+4. Launch the game and pick **Français** in the options.
+
+Already patched by the legacy Python installer? Run "Verify integrity of game files" in Steam first, then use this installer.
+
+**Legacy — Python archive (Nexus)**
+1. Unzip `GunmanContracts-FR.zip`.
+2. Double-click `INSTALLER.bat`.
 3. Launch the game and pick **Français** in the options.
 
 No mod manager, no MelonLoader. The script prepares its own Python environment; if Python is missing it

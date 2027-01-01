@@ -6,7 +6,7 @@ import sys
 from common import DATA, DE_SLOT, EOL, FR_SLOT, load_table, refuse_if_running, save_table
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT_OF_TABLE = os.path.join(HERE, "..", "data", "fr_strings_out_of_table.json")
+OUT_OF_TABLE = os.path.join(HERE, "..", "fr_strings_out_of_table.json")
 FIELDS = 11
 
 

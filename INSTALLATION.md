@@ -116,8 +116,8 @@ SELFTEST audio: OK - répliques conformes
 
 | fichier | action |
 |---|---|
-| `GunmanContracts_Data/sharedassets{1..5}.assets` | réoriente les `AudioClip` vers les nouvelles données |
-| `GunmanContracts_Data/sharedassets{1..5}.resource` | reçoit les voix françaises à la suite des anglaises |
+| `GunmanContracts_Data/sharedassets{1..6}.assets` | réoriente les `AudioClip` vers les nouvelles données |
+| `GunmanContracts_Data/sharedassets{1..6}.resource` | reçoit les voix françaises à la suite des anglaises |
 | `GunmanContracts_Data/GC-FR-backups/` | copie des originaux **avant** la première écriture |
 | `GameAssembly.dll`, `sharedassets1.assets` | patch des deux signatures du menu de langue |
 | `GC-FR-patch-backup.json` | octets d'origine de ces deux signatures |

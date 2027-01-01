@@ -99,15 +99,18 @@ def install_audio(data_dir, log=print):
 
     manifest = json.load(open(os.path.join(VO_REPO, "voice_manifest.json"), encoding="utf-8"))["entries"]
     lengths = _lengths_by_asset(manifest)
+    import backups
+    backups.prepare(data_dir, log)
     bk = _backup_dir(data_dir)
     tmpdir = os.path.join(data_dir, ".gc-fr-tmp")
     os.makedirs(tmpdir, exist_ok=True)
 
     done = 0
     try:
-        for n in (1, 2, 3, 4, 5):
-            asset = "sharedassets%d.assets" % n
-            base = "sharedassets%d" % n
+        assets = sorted({e["asset"] for e in manifest if e["asset"].endswith(".assets")},
+                        key=lambda name: int("".join(c for c in name if c.isdigit()) or 0))
+        for asset in assets:
+            base = asset[:-len(".assets")]
             src_a = os.path.join(data_dir, asset)
             src_r = os.path.join(data_dir, base + ".resource")
             if not (os.path.exists(src_a) and os.path.exists(src_r)):
@@ -151,7 +154,7 @@ def restore_audio(data_dir, log=print):
     for name in sorted(os.listdir(bk)):
         src = os.path.join(bk, name)
         dst = os.path.join(data_dir, name)
-        if os.path.isfile(src):
+        if os.path.isfile(src) and name.endswith((".assets", ".resource")):
             shutil.copy2(src, dst)
             n += 1
             log("  restaure : %s" % name)

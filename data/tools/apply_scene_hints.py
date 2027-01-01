@@ -6,7 +6,7 @@ import sys
 from common import DATA, backup, refuse_if_running, write_replacing
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PLAN = os.path.join(HERE, "..", "data", "scene_hints.json")
+PLAN = os.path.join(HERE, "..", "scene_hints.json")
 SCENES = ["sharedassets1.assets", "sharedassets2.assets", "sharedassets3.assets",
           "sharedassets4.assets", "globalgamemanagers"]
 

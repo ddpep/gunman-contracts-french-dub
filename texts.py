@@ -22,6 +22,8 @@ def install_texts(data_dir, tools_dir, data_dir_json, log=print):
     common, apply_text, add_out_of_table, apply_scene_hints, apply_french_patch = _tools(tools_dir)
     if common.game_running():
         return "le jeu tourne : ferme-le avant d'installer"
+    import backups
+    backups.prepare(data_dir, log)
     french = json.load(open(os.path.join(data_dir_json, "fr_strings.json"), encoding="utf-8"))
     path, env, asset = common.load_table(data_dir)
     lines = asset.m_Script.split(common.EOL)

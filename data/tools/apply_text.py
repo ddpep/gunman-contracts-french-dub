@@ -6,7 +6,7 @@ import sys
 from common import DATA, DE_SLOT, EOL, FR_SLOT, load_table, refuse_if_running, save_table
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-STRINGS = os.path.join(HERE, "..", "data", "fr_strings.json")
+STRINGS = os.path.join(HERE, "..", "fr_strings.json")
 
 
 def parse_args(argv=None):
