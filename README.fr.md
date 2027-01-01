@@ -4,6 +4,16 @@ Interface, sous-titres et voix en français pour **Gunman Contracts — Stand Al
 
 > English: see [README.md](README.md).
 
+## Compatibilité
+
+| Version | Jeu supporté | Build Steam |
+|---|---|---|
+| `v0.4.0` | Gunman Contracts — Stand Alone 0.4.0.5 (Contract 4, 30/12/2026) | 27776121 |
+| `v0.1.0` – `v0.2.0` | Gunman Contracts — Stand Alone 0.3.1.1 (02/10/2026) | 25666351 |
+
+Chaque version ne fonctionne qu'avec le build de jeu indiqué ci-dessus. Sur une mise à jour plus
+récente, l'installateur signale le patch du menu en rouge / UNKNOWN et n'écrit pas au mauvais endroit.
+
 ## Installer
 
 Deux installeurs sont publiés à chaque release :

@@ -40,6 +40,7 @@ jobs:
           esac
           echo "TAG=$tag" >> "$GITHUB_ENV"
           echo "VERSION=${tag#v}" >> "$GITHUB_ENV"
+          echo "SUPPORTED_GAME=$(cat SUPPORTED_GAME.txt)" >> "$GITHUB_ENV"
 
       - name: Python tests
         run: |
@@ -70,6 +71,8 @@ jobs:
           name: ${{ env.TAG }}
           prerelease: ${{ contains(github.ref_name, '-') }}
           body: |
+            **Supported game / Jeu supporté :** ${{ env.SUPPORTED_GAME }}
+
             Doublage français pour Gunman Contracts — Stand Alone.
 
             **Installeur recommandé (.NET)** : télécharge `GunmanContracts-FR-Installer.exe` et

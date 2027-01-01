@@ -4,6 +4,16 @@ French interface, subtitles and voices for **Gunman Contracts — Stand Alone**.
 
 > Joueurs francophones : voir [README.fr.md](README.fr.md).
 
+## Compatibility
+
+| Release | Supported game | Steam build |
+|---|---|---|
+| `v0.4.0` | Gunman Contracts — Stand Alone 0.4.0.5 (Contract 4, 2026-12-30) | 27776121 |
+| `v0.1.0` – `v0.2.0` | Gunman Contracts — Stand Alone 0.3.1.1 (2026-10-02) | 25666351 |
+
+Each release works only with the game build listed above. On a newer game update the installer
+reports the menu patch as a red row / UNKNOWN and does not write in the wrong place.
+
 ## Install
 
 Two installers are published in each release:
